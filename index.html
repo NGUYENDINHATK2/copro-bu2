@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội Quy Team</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #1f2937;
+    }
+
+    .rule {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #f9fafb;
+      transition: 0.2s ease;
+    }
+
+    .rule:hover {
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+
+    .rule span {
+      font-size: 15px;
+      color: #374151;
+    }
+
+    .penalty {
+      font-weight: 600;
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .note {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .rule {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .penalty {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📋 Nội Quy Team</h1>
+
+    <div class="rule">
+      <span>Đi muộn / về sớm trên 15 phút</span>
+      <div class="penalty">+20.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không làm vệ sinh</span>
+      <div class="penalty">+20.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không xin nghỉ (tự ý nghỉ làm)</span>
+      <div class="penalty">+50.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không trả lời tin nhắn khi được tag ở nhóm làm việc</span>
+      <div class="penalty">+20.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Tạo sai tên branch / Review code khi chưa demo</span>
+      <div class="penalty">+10.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không tuân thủ quy trình làm việc (không tag thread task, không kéo task...)</span>
+      <div class="penalty">+10.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không Open Talk khi tới lượt vào thứ 4 (2 lần liên tiếp)</span>
+      <div class="penalty">+50.000đ</div>
+    </div>
+
+    <div class="rule">
+      <span>Không Daily hoặc Daily sơ sài</span>
+      <div class="penalty">
+        Member: +20.000đ | PM: +50.000đ
+      </div>
+    </div>
+
+    <div class="note">
+      ⚠️ Lưu ý: Nội quy nhằm nâng cao tinh thần trách nhiệm và hiệu suất làm việc của team.
+    </div>
+
+  </div>
+
+</body>
+</html>
