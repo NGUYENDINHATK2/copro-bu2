@@ -1,136 +1,904 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nội Quy Team</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6f9;
-      margin: 0;
-      padding: 40px 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nội Quy Đội Nhóm · Team Handbook MMXXVI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0d0a;
+    --paper: #141210;
+    --paper-2: #1a1814;
+    --border: #2a2622;
+    --border-bright: #3d3730;
+    --text: #ebe5d7;
+    --text-dim: #a89e8f;
+    --muted: #6f665c;
+    --accent: #e8a05c;
+    --accent-glow: rgba(232, 160, 92, 0.12);
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      background: #ffffff;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    }
+    --tier-1: #8faf7d;   /* mild · green */
+    --tier-2: #e8a05c;   /* medium · amber */
+    --tier-3: #e8734f;   /* heavy · orange */
+    --tier-4: #d94839;   /* critical · red */
 
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 28px;
-      color: #1f2937;
-    }
+    --serif: "Fraunces", "Times New Roman", serif;
+    --sans:  "Geist", system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", "SF Mono", monospace;
+  }
 
-    .rule {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      background: #f9fafb;
-      transition: 0.2s ease;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .rule:hover {
-      background: #eef2ff;
-      transform: translateY(-2px);
-    }
+  html { scroll-behavior: smooth; }
 
-    .rule span {
-      font-size: 15px;
-      color: #374151;
-    }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-    .penalty {
-      font-weight: 600;
-      color: #dc2626;
-      background: #fee2e2;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 14px;
-    }
+  /* Subtle paper grain via SVG noise */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
 
-    .note {
-      margin-top: 30px;
-      font-size: 14px;
-      color: #6b7280;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 15px;
-    }
+  /* Ambient glow blob */
+  body::after {
+    content: "";
+    position: fixed;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 800px;
+    max-height: 800px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
 
-    @media (max-width: 600px) {
-      .rule {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
 
-      .penalty {
-        align-self: flex-end;
-      }
+  /* ===== TOP BAR ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--tier-1);
+    box-shadow: 0 0 0 3px rgba(143,175,125,0.15);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.15); }
+  }
+  .topbar-right { display: flex; gap: 28px; }
+  .topbar-right span { color: var(--text-dim); }
+  .topbar-right strong { color: var(--text); font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .topbar-right span:nth-child(2) { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(56px, 11vw, 148px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  h1 .ital {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.5;
+    color: var(--text-dim);
+    max-width: 640px;
+    margin-top: 32px;
+    font-weight: 300;
+    font-variation-settings: "opsz" 20;
+  }
+  .lede em { color: var(--accent); font-style: italic; }
+
+  /* Stats row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 72px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--paper);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variation-settings: "opsz" 48;
+  }
+  .stat-value.mono {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== PHILOSOPHY QUOTE ===== */
+  .philosophy {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .philosophy blockquote {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    max-width: 880px;
+    margin: 0 auto;
+    color: var(--text);
+    font-variation-settings: "opsz" 36;
+  }
+  .philosophy blockquote .ital {
+    font-style: italic;
+    color: var(--accent);
+    font-variation-settings: "opsz" 36, "SOFT" 80;
+  }
+  .philosophy cite {
+    display: block;
+    margin-top: 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* ===== TIER SECTIONS ===== */
+  .tier {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier-id {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(64px, 8vw, 104px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--tier-accent);
+    font-variation-settings: "opsz" 96, "SOFT" 100;
+  }
+  .tier-meta h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 10px;
+    font-variation-settings: "opsz" 40;
+  }
+  .tier-meta p {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 520px;
+  }
+  .tier-penalty {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-align: right;
+    color: var(--text-dim);
+  }
+  .tier-penalty .amt {
+    display: block;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--tier-accent);
+    letter-spacing: -0.02em;
+    margin-top: 4px;
+  }
+
+  .tier[data-tier="1"] { --tier-accent: var(--tier-1); }
+  .tier[data-tier="2"] { --tier-accent: var(--tier-2); }
+  .tier[data-tier="3"] { --tier-accent: var(--tier-3); }
+  .tier[data-tier="4"] { --tier-accent: var(--tier-4); }
+
+  @media (max-width: 720px) {
+    .tier-header {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
     }
-  </style>
+    .tier-penalty { text-align: left; }
+  }
+
+  /* Rule cards */
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .rules { grid-template-columns: 1fr; }
+  }
+
+  .rule {
+    background: var(--paper);
+    padding: 28px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    transition: background 0.4s ease;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rule:hover {
+    background: var(--paper-2);
+  }
+  .rule:hover .rule-id::before {
+    width: 32px;
+    background: var(--tier-accent);
+  }
+
+  .rule-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .rule-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rule-id::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: var(--border-bright);
+    transition: all 0.3s ease;
+  }
+  .rule-penalty {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tier-accent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .rule-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    font-variation-settings: "opsz" 24;
+  }
+  .rule-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .rule-desc code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  /* Special treatment for tier 4 - critical */
+  .tier[data-tier="4"] .rule {
+    background: linear-gradient(180deg, var(--paper) 0%, rgba(217, 72, 57, 0.04) 100%);
+  }
+  .tier[data-tier="4"] .rule::before {
+    content: "CRITICAL";
+    position: absolute;
+    top: 16px;
+    right: 28px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--tier-4);
+    opacity: 0.5;
+  }
+  .tier[data-tier="4"] .rule-head { padding-right: 72px; }
+
+  /* ===== ENFORCEMENT SECTION ===== */
+  .enforce {
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .enforce h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+    font-variation-settings: "opsz" 48;
+  }
+  .enforce h2 .ital { font-style: italic; color: var(--accent); }
+
+  .enforce-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  @media (max-width: 720px) {
+    .enforce-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .enforce-item {
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .enforce-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 60, "SOFT" 100;
+  }
+  .enforce-item h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-variation-settings: "opsz" 24;
+  }
+  .enforce-item p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER SIGNATURE ===== */
+  footer {
+    padding: 80px 0 60px;
+  }
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    align-items: end;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .sig-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .sig-note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--text-dim);
+    max-width: 520px;
+    font-variation-settings: "opsz" 24, "SOFT" 100;
+  }
+  .sig-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 2;
+    text-align: right;
+  }
+  .sig-meta strong { color: var(--text); font-weight: 500; }
+  @media (max-width: 720px) {
+    .sig-meta { text-align: left; }
+  }
+
+  .bottom-mark {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Stagger animations */
+  .rule:nth-child(1) { animation-delay: 0.05s; }
+  .rule:nth-child(2) { animation-delay: 0.10s; }
+  .rule:nth-child(3) { animation-delay: 0.15s; }
+  .rule:nth-child(4) { animation-delay: 0.20s; }
+  .rule:nth-child(5) { animation-delay: 0.25s; }
+  .rule:nth-child(6) { animation-delay: 0.30s; }
+
+  /* Hero initial reveal */
+  .hero > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero .eyebrow { animation-delay: 0.1s; }
+  .hero h1       { animation-delay: 0.2s; }
+  .hero .lede    { animation-delay: 0.35s; }
+  .hero .stats   { animation-delay: 0.5s; }
+
+  /* Selection */
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>📋 Nội Quy Team</h1>
+<div class="wrap">
 
-    <div class="rule">
-      <span>Đi muộn / về sớm trên 15 phút</span>
-      <div class="penalty">+20.000đ</div>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="dot"></span>
+      <span>Team Handbook · v.2026.01</span>
     </div>
-
-    <div class="rule">
-      <span>Không làm vệ sinh</span>
-      <div class="penalty">+20.000đ</div>
+    <div class="topbar-right">
+      <span>Hiệu lực <strong>01.05.2026</strong></span>
+      <span>Status <strong style="color: var(--tier-1)">ACTIVE</strong></span>
     </div>
+  </div>
 
-    <div class="rule">
-      <span>Không xin nghỉ (tự ý nghỉ làm)</span>
-      <div class="penalty">+50.000đ</div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Nội Quy Đội Nhóm — Chương 01</div>
+    <h1>
+      Quy Ước<br>
+      <span class="ital">làm việc.</span>
+    </h1>
+    <p class="lede">
+      Bộ quy tắc chung cho đội nhóm phát triển phần mềm — dựng trên nguyên tắc
+      <em>tôn trọng thời gian</em>, <em>giữ chất lượng code</em>, và <em>trách nhiệm cá nhân</em>.
+      Không phải để phạt, mà để cùng nhau chuyên nghiệp hơn mỗi ngày.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">19</div>
+        <div class="stat-label">Quy định</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">04</div>
+        <div class="stat-label">Cấp độ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value mono">10K</div>
+        <div class="stat-label">Mức phạt tối thiểu</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value mono">100K</div>
+        <div class="stat-label">Mức phạt tối đa</div>
+      </div>
     </div>
+  </section>
 
-    <div class="rule">
-      <span>Không trả lời tin nhắn khi được tag ở nhóm làm việc</span>
-      <div class="penalty">+20.000đ</div>
-    </div>
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <blockquote>
+      “Chúng ta viết luật không phải để <span class="ital">phạt nhau</span> —
+      mà để ai cũng <span class="ital">an tâm</span> rằng mọi người đều đang
+      nghiêm túc với công việc của mình.”
+    </blockquote>
+    <cite>— Team Agreement</cite>
+  </section>
 
-    <div class="rule">
-      <span>Tạo sai tên branch / Review code khi chưa demo</span>
-      <div class="penalty">+10.000đ</div>
-    </div>
-
-    <div class="rule">
-      <span>Không tuân thủ quy trình làm việc (không tag thread task, không kéo task...)</span>
-      <div class="penalty">+10.000đ</div>
-    </div>
-
-    <div class="rule">
-      <span>Không Open Talk khi tới lượt vào thứ 4 (2 lần liên tiếp)</span>
-      <div class="penalty">+50.000đ</div>
-    </div>
-
-    <div class="rule">
-      <span>Không Daily hoặc Daily sơ sài</span>
-      <div class="penalty">
-        Member: +20.000đ | PM: +50.000đ
+  <!-- ================= TIER I ================= -->
+  <section class="tier" data-tier="1">
+    <div class="tier-header">
+      <div class="tier-id">I</div>
+      <div class="tier-meta">
+        <h2>Quy trình &amp; Kỷ luật nhẹ</h2>
+        <p>Những lỗi nhỏ về process và tool usage. Dễ sửa, không ảnh hưởng lớn — nhưng lặp lại thì làm nản đồng đội.</p>
+      </div>
+      <div class="tier-penalty">
+        Mức phạt
+        <span class="amt">10.000đ</span>
       </div>
     </div>
 
-    <div class="note">
-      ⚠️ Lưu ý: Nội quy nhằm nâng cao tinh thần trách nhiệm và hiệu suất làm việc của team.
+    <div class="rules">
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.01</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Sai tên branch hoặc review code khi chưa demo</div>
+        <div class="rule-desc">Branch phải theo convention <code>feature/&lt;ticket&gt;-&lt;slug&gt;</code>. Không review PR khi người tạo chưa demo functional.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.02</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Không tuân thủ quy trình làm việc</div>
+        <div class="rule-desc">Không tag thread task, không kéo task qua các cột trạng thái, không link PR với ticket tương ứng.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.03</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Commit code không pass lint / test</div>
+        <div class="rule-desc">Bắt buộc chạy <code>lint</code> và <code>unit test</code> thành công trước khi push. CI đỏ là trách nhiệm của người push.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.04</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Không update status task trong ngày</div>
+        <div class="rule-desc">Trước 18:00 mỗi ngày làm việc, task phải phản ánh đúng trạng thái thực tế. PM không cần phải đi hỏi từng người.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.05</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Không review PR trong 24h khi được assign</div>
+        <div class="rule-desc">PR assign vào bạn = deadline 24h (trừ cuối tuần / nghỉ lễ). Nếu bận, comment lại thời gian có thể review.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.06</span>
+          <span class="rule-penalty">+10.000đ</span>
+        </div>
+        <div class="rule-title">Commit message không theo convention</div>
+        <div class="rule-desc">Dùng <code>conventional commits</code>: <code>feat:</code>, <code>fix:</code>, <code>refactor:</code>, <code>chore:</code>. Không chấp nhận <code>update</code>, <code>fix bug</code>, <code>a</code>.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TIER II ================= -->
+  <section class="tier" data-tier="2">
+    <div class="tier-header">
+      <div class="tier-id">II</div>
+      <div class="tier-meta">
+        <h2>Hợp tác &amp; Giao tiếp</h2>
+        <p>Những vi phạm ảnh hưởng trực tiếp đến đồng đội — làm chậm pipeline chung, làm loãng thông tin, làm mất thời gian người khác.</p>
+      </div>
+      <div class="tier-penalty">
+        Mức phạt
+        <span class="amt">20.000đ</span>
+      </div>
     </div>
 
-  </div>
+    <div class="rules">
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.07</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Đi muộn hoặc về sớm trên 15 phút</div>
+        <div class="rule-desc">Không báo trước thì tính là vi phạm. Báo trước trên 1h thì không tính — ưu tiên linh hoạt, không ưu tiên im lặng.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.08</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Không làm vệ sinh khi tới lượt</div>
+        <div class="rule-desc">Không gian làm việc chung là trách nhiệm chung. Bỏ lượt = phạt, không ai đi làm hộ.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.09</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Không trả lời khi được tag trong nhóm</div>
+        <div class="rule-desc">Trong giờ làm việc, phản hồi trong 2h. Bận thì react <code>👀</code>/<code>⏰</code>, không được im lặng &gt; 2h mà không lý do.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.10</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Không Daily hoặc Daily sơ sài (Member)</div>
+        <div class="rule-desc">Daily phải nêu rõ: <em>hôm qua làm gì</em> · <em>hôm nay làm gì</em> · <em>blocker gì</em>. Không chấp nhận “hôm qua code, hôm nay code tiếp”.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.11</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Đi họp muộn không báo trước</div>
+        <div class="rule-desc">Meeting bắt đầu đúng giờ. Tới muộn mà không nhắn trước ít nhất 5 phút = phạt. Không có chuyện “tôi đang code dở”.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.12</span>
+          <span class="rule-penalty">+20.000đ</span>
+        </div>
+        <div class="rule-title">Không Open Talk khi tới lượt (2 lần liên tiếp)</div>
+        <div class="rule-desc">Ghi chú: lần 2 liên tiếp mới tính vi phạm — lỡ 1 lần do lý do chính đáng thì không sao. Phạt cho tier này: <strong style="color: var(--text)">+50.000đ</strong>.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TIER III ================= -->
+  <section class="tier" data-tier="3">
+    <div class="tier-header">
+      <div class="tier-id">III</div>
+      <div class="tier-meta">
+        <h2>Trách nhiệm &amp; Cam kết</h2>
+        <p>Những vi phạm thể hiện sự thiếu trách nhiệm với team, với sản phẩm, với deadline đã cam kết. Làm mất niềm tin chung.</p>
+      </div>
+      <div class="tier-penalty">
+        Mức phạt
+        <span class="amt">30–50.000đ</span>
+      </div>
+    </div>
+
+    <div class="rules">
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.13</span>
+          <span class="rule-penalty">+50.000đ</span>
+        </div>
+        <div class="rule-title">Tự ý nghỉ làm không xin phép</div>
+        <div class="rule-desc">Nghỉ đột xuất vẫn phải báo trước khi ngày làm việc bắt đầu. Báo sau 10:00 AM tính là tự ý nghỉ.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.14</span>
+          <span class="rule-penalty">+50.000đ</span>
+        </div>
+        <div class="rule-title">Daily sơ sài (với vị trí PM / Tech Lead)</div>
+        <div class="rule-desc">Vai trò điều phối thì phải dẫn dắt chất lượng. Nội dung daily của PM phải rõ priority, blocker, và next step của team.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.15</span>
+          <span class="rule-penalty">+30.000đ</span>
+        </div>
+        <div class="rule-title">Miss deadline không báo trước tối thiểu 1 ngày</div>
+        <div class="rule-desc">Miss deadline không phải là tội — im lặng và miss deadline mới là tội. Báo sớm &gt; 24h thì điều chỉnh được, báo sau = phạt.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.16</span>
+          <span class="rule-penalty">+50.000đ</span>
+        </div>
+        <div class="rule-title">Push code thẳng vào <code>main</code> / <code>develop</code></div>
+        <div class="rule-desc">Mọi thay đổi phải qua Pull Request và có ít nhất 1 approval. Branch protection bật mặc định — cố tình lách là vi phạm.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TIER IV ================= -->
+  <section class="tier" data-tier="4">
+    <div class="tier-header">
+      <div class="tier-id">IV</div>
+      <div class="tier-meta">
+        <h2>Rủi ro hệ thống &amp; Bảo mật</h2>
+        <p>Những vi phạm có thể gây ra thiệt hại nghiêm trọng về dữ liệu, uy tín, hoặc chi phí. Không tha thứ, không warning — phạt ngay lập tức.</p>
+      </div>
+      <div class="tier-penalty">
+        Mức phạt
+        <span class="amt">100.000đ</span>
+      </div>
+    </div>
+
+    <div class="rules">
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.17</span>
+          <span class="rule-penalty">+100.000đ</span>
+        </div>
+        <div class="rule-title">Deploy production không qua review / approval</div>
+        <div class="rule-desc">Production deploy phải có <code>release checklist</code>, approval từ Tech Lead hoặc PM. “Deploy hotfix nhanh thôi” không phải là lý do.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.18</span>
+          <span class="rule-penalty">+100.000đ</span>
+        </div>
+        <div class="rule-title">Commit secrets / API keys / <code>.env</code> vào repository</div>
+        <div class="rule-desc">Bao gồm cả private repo. Vi phạm = rotate key ngay + phạt + post-mortem. Dùng <code>.gitignore</code>, <code>git-secrets</code>, và <code>pre-commit hook</code>.</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head">
+          <span class="rule-id">R.19</span>
+          <span class="rule-penalty">+100.000đ</span>
+        </div>
+        <div class="rule-title">Thay đổi / xóa dữ liệu production không qua quy trình</div>
+        <div class="rule-desc">Mọi query <code>UPDATE</code>/<code>DELETE</code> trên production phải có: ticket, approval, backup, và rollback plan. Không có ngoại lệ.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENFORCEMENT -->
+  <section class="enforce">
+    <h2>Cách <span class="ital">thi hành.</span></h2>
+    <div class="enforce-grid">
+
+      <div class="enforce-item">
+        <div class="enforce-num">01</div>
+        <h3>Minh bạch</h3>
+        <p>Mọi vi phạm được ghi lại công khai trong kênh <code>#team-fines</code>. Không có chuyện phạt sau lưng, không có chuyện phạt thiên vị.</p>
+      </div>
+
+      <div class="enforce-item">
+        <div class="enforce-num">02</div>
+        <h3>Quỹ chung</h3>
+        <p>Toàn bộ tiền phạt vào quỹ team. Cuối tháng dùng cho teambuilding, ăn uống, mua đồ chung — tiền này quay lại với chính team.</p>
+      </div>
+
+      <div class="enforce-item">
+        <div class="enforce-num">03</div>
+        <h3>Phản biện</h3>
+        <p>Không đồng ý? Raise trong retro hoặc meeting 1:1 với PM trong 48h. Nội quy có thể thay đổi — nhưng phải qua thảo luận chung.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="sig-grid">
+      <div class="sig-note">
+        “Kỷ luật là cách chúng ta tôn trọng công sức của nhau. Team chuyên nghiệp không phải vì ai cũng giỏi — mà vì ai cũng giữ lời.”
+      </div>
+      <div class="sig-meta">
+        <div><strong>IT Team</strong></div>
+        <div>Biên soạn · 04 / 2026</div>
+        <div>Hiệu lực · 01 / 05 / 2026</div>
+        <div>Version · <strong>2026.01</strong></div>
+      </div>
+    </div>
+
+    <div class="bottom-mark">
+      <span>— End of Handbook —</span>
+      <span>Made with discipline · MMXXVI</span>
+    </div>
+  </footer>
+
+</div>
 
 </body>
 </html>
