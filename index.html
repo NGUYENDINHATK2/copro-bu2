@@ -3,902 +3,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nội Quy Đội Nhóm · Team Handbook MMXXVI</title>
+<title>Quy Ước Làm Việc · Descent MMXXVI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..600&family=JetBrains+Mono:wght@300..600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f0d0a;
-    --paper: #141210;
-    --paper-2: #1a1814;
-    --border: #2a2622;
-    --border-bright: #3d3730;
-    --text: #ebe5d7;
-    --text-dim: #a89e8f;
-    --muted: #6f665c;
-    --accent: #e8a05c;
-    --accent-glow: rgba(232, 160, 92, 0.12);
+  :root{
+    --c-light:#bfeefb;
+    --c-cyan:#5fd7ec;
+    --c-aqua:#8af3e6;
+    --c-coral:#ff7a59;
+    --c-amber:#ffc15c;
+    --c-red:#ff6b6b;
+    --text:#eaf7fb;
+    --text-dim:#a8c9d4;
+    --muted:#6f93a0;
+    --line:rgba(180,230,245,0.14);
+    --line-2:rgba(180,230,245,0.28);
+    --glass:rgba(8,38,54,0.34);
+    --glass-2:rgba(14,56,76,0.5);
 
-    --tier-1: #8faf7d;   /* mild · green */
-    --tier-2: #e8a05c;   /* medium · amber */
-    --tier-3: #e8734f;   /* heavy · orange */
-    --tier-4: #d94839;   /* critical · red */
+    --t1:#5fe3bf; --t2:#54cbe6; --t3:#ffb35c; --t4:#ff6b6b;
 
-    --serif: "Fraunces", "Times New Roman", serif;
-    --sans:  "Geist", system-ui, -apple-system, sans-serif;
-    --mono:  "JetBrains Mono", "SF Mono", monospace;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Geist",system-ui,sans-serif;
+    --mono:"JetBrains Mono",monospace;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-weight: 400;
-    line-height: 1.55;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--text);line-height:1.6;
+    background:#072a40;min-height:100vh;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
 
-  /* Subtle paper grain via SVG noise */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-  }
+  /* ===== FIXED ATMOSPHERE STACK ===== */
+  #bg{position:fixed;inset:0;z-index:0;
+    background:linear-gradient(180deg,#2f8595,#1c6173);
+    transition:background .25s linear;}
+  #rays{position:fixed;inset:-20vh 0;z-index:1;pointer-events:none;mix-blend-mode:screen;
+    background:
+      linear-gradient(99deg,transparent 4%,rgba(200,245,255,.14) 9%,transparent 15%),
+      linear-gradient(94deg,transparent 22%,rgba(200,245,255,.09) 28%,transparent 35%),
+      linear-gradient(106deg,transparent 42%,rgba(200,245,255,.17) 50%,transparent 58%),
+      linear-gradient(90deg,transparent 64%,rgba(200,245,255,.08) 70%,transparent 78%),
+      linear-gradient(104deg,transparent 84%,rgba(200,245,255,.12) 91%,transparent 97%);
+    animation:rayDrift 16s ease-in-out infinite alternate;transform-origin:top;}
+  @keyframes rayDrift{0%{transform:translateX(-2%) skewX(-1deg)}100%{transform:translateX(3%) skewX(2deg)}}
+  #snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+  #bubbles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .bub{position:absolute;bottom:-6vh;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(170,240,255,.2) 45%,transparent 72%);
+    border:1px solid rgba(200,250,255,.3);animation:rise linear infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.85}
+    50%{transform:translateY(-50vh) translateX(16px)}90%{opacity:.7}
+    100%{transform:translateY(-115vh) translateX(-12px);opacity:0}}
+  #vignette{position:fixed;inset:0;z-index:6;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(2,12,22,.55) 100%);}
+  #grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
-  /* Ambient glow blob */
-  body::after {
-    content: "";
-    position: fixed;
-    top: -20%;
-    right: -10%;
-    width: 60vw;
-    height: 60vw;
-    max-width: 800px;
-    max-height: 800px;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
+  /* ===== HUD ===== */
+  .hud-top{position:fixed;top:0;left:0;right:0;z-index:10;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 32px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--text-dim);
+    background:linear-gradient(180deg,rgba(4,22,34,.55),transparent);}
+  .hud-top .l{display:flex;gap:14px;align-items:center}
+  .ping{width:7px;height:7px;border-radius:50%;background:var(--c-aqua);
+    box-shadow:0 0 0 3px rgba(138,243,230,.18),0 0 12px var(--c-aqua);animation:ping 2.4s infinite}
+  @keyframes ping{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.25)}}
+  .hud-top strong{color:var(--text);font-weight:500}
+  @media(max-width:680px){.hud-top .r span:nth-child(1){display:none}}
 
-  .wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
+  /* depth gauge */
+  .gauge{position:fixed;top:50%;right:26px;transform:translateY(-50%);z-index:10;
+    display:flex;flex-direction:column;align-items:flex-end;gap:0;font-family:var(--mono);
+    color:var(--text-dim);}
+  .gauge .track{position:relative;width:1px;height:42vh;background:var(--line-2);margin:14px 22px}
+  .gauge .tick{position:absolute;right:-4px;width:8px;height:1px;background:var(--line-2)}
+  .gauge .marker{position:absolute;right:-5px;width:11px;height:11px;border-radius:50%;
+    background:var(--zone,#5fe3bf);box-shadow:0 0 12px var(--zone,#5fe3bf);
+    transform:translateY(-50%);transition:top .12s linear,background .4s,box-shadow .4s}
+  .gauge .read{font-size:24px;color:var(--text);letter-spacing:-.02em;line-height:1}
+  .gauge .read .u{font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .gauge .zone{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--zone,#5fe3bf);
+    margin-top:6px;text-align:right;max-width:90px;transition:color .4s}
+  @media(max-width:920px){.gauge{display:none}}
 
-  /* ===== TOP BAR ===== */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-  .topbar-left { display: flex; align-items: center; gap: 16px; }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--tier-1);
-    box-shadow: 0 0 0 3px rgba(143,175,125,0.15);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.5; transform: scale(1.15); }
-  }
-  .topbar-right { display: flex; gap: 28px; }
-  .topbar-right span { color: var(--text-dim); }
-  .topbar-right strong { color: var(--text); font-weight: 500; }
+  /* scroll progress bar */
+  .progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:11;
+    background:linear-gradient(90deg,var(--c-aqua),var(--c-cyan));box-shadow:0 0 10px var(--c-aqua)}
 
-  @media (max-width: 640px) {
-    .topbar-right span:nth-child(2) { display: none; }
-  }
+  /* ===== LAYOUT ===== */
+  .wrap{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:0 32px}
 
-  /* ===== HERO ===== */
-  .hero {
-    padding: 80px 0 60px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .eyebrow::before {
-    content: ""; width: 32px; height: 1px; background: var(--accent);
-  }
+  /* viewfinder brackets on hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    position:relative;padding:120px 0 80px}
+  .bracket{position:absolute;width:34px;height:34px;border:2px solid var(--line-2)}
+  .bracket.tl{top:96px;left:0;border-right:0;border-bottom:0}
+  .bracket.tr{top:96px;right:0;border-left:0;border-bottom:0}
+  .bracket.bl{bottom:120px;left:0;border-right:0;border-top:0}
+  .bracket.br{bottom:120px;right:0;border-left:0;border-top:0}
 
-  h1 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(56px, 11vw, 148px);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    margin-bottom: 20px;
-    font-variation-settings: "opsz" 144, "SOFT" 30;
-  }
-  h1 .ital {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--accent);
-    font-variation-settings: "opsz" 144, "SOFT" 80;
-  }
+  .over{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--c-aqua);margin-bottom:30px;display:flex;align-items:center;gap:14px}
+  .over::before{content:"";width:42px;height:1px;background:var(--c-aqua);opacity:.7}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(56px,12vw,168px);line-height:.86;
+    letter-spacing:-.04em;font-variation-settings:"opsz" 144,"SOFT" 40;
+    text-shadow:0 6px 60px rgba(0,30,40,.5)}
+  h1 .it{display:block;font-style:italic;font-weight:300;
+    background:linear-gradient(100deg,var(--c-aqua),var(--c-light) 50%,var(--c-coral));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-variation-settings:"opsz" 144,"SOFT" 90}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(17px,2vw,22px);
+    color:var(--text-dim);max-width:600px;margin-top:36px;font-variation-settings:"opsz" 20}
+  .lede em{color:var(--c-aqua);font-style:italic}
+  .cue{margin-top:64px;display:flex;align-items:center;gap:16px;font-family:var(--mono);
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+  .cue .arrow{width:32px;height:32px;border:1px solid var(--line-2);border-radius:50%;
+    display:grid;place-items:center;animation:bob 2.2s ease-in-out infinite}
+  .cue .arrow svg{width:13px;height:13px;stroke:var(--c-aqua);fill:none;stroke-width:1.6}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-  .lede {
-    font-family: var(--serif);
-    font-size: clamp(18px, 2vw, 22px);
-    line-height: 1.5;
-    color: var(--text-dim);
-    max-width: 640px;
-    margin-top: 32px;
-    font-weight: 300;
-    font-variation-settings: "opsz" 20;
-  }
-  .lede em { color: var(--accent); font-style: italic; }
+  /* drifting creatures */
+  .creature{position:fixed;z-index:2;pointer-events:none;opacity:.4;will-change:transform}
+  @keyframes swim{0%{transform:translateX(-16vw) translateY(0) scaleX(1)}
+    100%{transform:translateX(118vw) translateY(-30px) scaleX(1)}}
+  @keyframes swimR{0%{transform:translateX(118vw) translateY(0) scaleX(-1)}
+    100%{transform:translateX(-16vw) translateY(24px) scaleX(-1)}}
 
-  /* Stats row */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    margin-top: 72px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-  .stat {
-    background: var(--paper);
-    padding: 28px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .stat-value {
-    font-family: var(--serif);
-    font-size: 44px;
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    font-variation-settings: "opsz" 48;
-  }
-  .stat-value.mono {
-    font-family: var(--mono);
-    font-size: 28px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-  .stat-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(42px);filter:blur(8px);
+    transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+  [data-reveal].in{opacity:1;transform:none;filter:none}
 
-  @media (max-width: 720px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-  }
+  /* ===== PHILOSOPHY ===== */
+  .philo{padding:140px 0;text-align:center;position:relative}
+  .philo blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.6vw,46px);
+    line-height:1.3;letter-spacing:-.02em;max-width:920px;margin:0 auto;
+    font-variation-settings:"opsz" 44}
+  .philo .it{font-style:italic;color:var(--c-aqua)}
+  .philo cite{display:block;margin-top:40px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-style:normal}
 
-  /* ===== PHILOSOPHY QUOTE ===== */
-  .philosophy {
-    padding: 100px 0;
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-  }
-  .philosophy blockquote {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(24px, 3.2vw, 38px);
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    max-width: 880px;
-    margin: 0 auto;
-    color: var(--text);
-    font-variation-settings: "opsz" 36;
-  }
-  .philosophy blockquote .ital {
-    font-style: italic;
-    color: var(--accent);
-    font-variation-settings: "opsz" 36, "SOFT" 80;
-  }
-  .philosophy cite {
-    display: block;
-    margin-top: 32px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-style: normal;
-  }
+  /* ===== STATS ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:60px}
+  .stat{background:rgba(6,30,44,.4);backdrop-filter:blur(10px);padding:30px 26px;
+    display:flex;flex-direction:column;gap:6px}
+  .stat .v{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1;
+    letter-spacing:-.02em;color:var(--c-aqua);font-variation-settings:"opsz" 48}
+  .stat .v.m{font-family:var(--mono);font-size:28px;font-weight:400;color:var(--c-coral)}
+  .stat .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin-top:4px}
+  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-  /* ===== TIER SECTIONS ===== */
-  .tier {
-    padding: 80px 0 60px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tier-header {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: end;
-    gap: 40px;
-    margin-bottom: 56px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tier-id {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-style: italic;
-    font-size: clamp(64px, 8vw, 104px);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-    color: var(--tier-accent);
-    font-variation-settings: "opsz" 96, "SOFT" 100;
-  }
-  .tier-meta h2 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(28px, 3.2vw, 42px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    color: var(--text);
-    margin-bottom: 10px;
-    font-variation-settings: "opsz" 40;
-  }
-  .tier-meta p {
-    color: var(--text-dim);
-    font-size: 15px;
-    max-width: 520px;
-  }
-  .tier-penalty {
-    font-family: var(--mono);
-    font-size: 13px;
-    text-align: right;
-    color: var(--text-dim);
-  }
-  .tier-penalty .amt {
-    display: block;
-    font-size: 28px;
-    font-weight: 500;
-    color: var(--tier-accent);
-    letter-spacing: -0.02em;
-    margin-top: 4px;
-  }
+  /* ===== ZONES (tiers) ===== */
+  .zone-sec{padding:90px 0;position:relative}
+  .zone-head{display:grid;grid-template-columns:auto 1fr auto;gap:42px;align-items:end;
+    padding-bottom:30px;margin-bottom:54px;border-bottom:1px solid var(--line)}
+  .rn{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(72px,9vw,128px);
+    line-height:.8;letter-spacing:-.05em;color:var(--za);
+    text-shadow:0 0 40px var(--zg);font-variation-settings:"opsz" 120,"SOFT" 100}
+  .zh-meta .depth{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--za);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .zh-meta .depth::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--za);
+    box-shadow:0 0 10px var(--zg)}
+  .zh-meta h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,46px);
+    line-height:1.04;letter-spacing:-.025em;font-variation-settings:"opsz" 44;margin-bottom:12px}
+  .zh-meta p{color:var(--text-dim);font-size:15px;max-width:540px}
+  .zh-fine{font-family:var(--mono);font-size:12px;text-align:right;color:var(--text-dim)}
+  .zh-fine .a{display:block;font-size:30px;font-weight:500;color:var(--za);letter-spacing:-.02em;
+    margin-top:6px;text-shadow:0 0 16px var(--zg)}
 
-  .tier[data-tier="1"] { --tier-accent: var(--tier-1); }
-  .tier[data-tier="2"] { --tier-accent: var(--tier-2); }
-  .tier[data-tier="3"] { --tier-accent: var(--tier-3); }
-  .tier[data-tier="4"] { --tier-accent: var(--tier-4); }
+  .zone-sec[data-tier="1"]{--za:var(--t1);--zg:rgba(95,227,191,.5)}
+  .zone-sec[data-tier="2"]{--za:var(--t2);--zg:rgba(84,203,230,.5)}
+  .zone-sec[data-tier="3"]{--za:var(--t3);--zg:rgba(255,179,92,.5)}
+  .zone-sec[data-tier="4"]{--za:var(--t4);--zg:rgba(255,107,107,.55)}
+  @media(max-width:680px){.zone-head{grid-template-columns:1fr;gap:18px;align-items:start}
+    .zh-fine{text-align:left}}
 
-  @media (max-width: 720px) {
-    .tier-header {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    .tier-penalty { text-align: left; }
-  }
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:680px){.rules{grid-template-columns:1fr}}
 
-  /* Rule cards */
-  .rules {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-  @media (max-width: 720px) {
-    .rules { grid-template-columns: 1fr; }
-  }
+  .rule{position:relative;padding:30px 30px 34px;border-radius:6px;overflow:hidden;
+    background:var(--glass);backdrop-filter:blur(14px) saturate(130%);
+    -webkit-backdrop-filter:blur(14px) saturate(130%);
+    border:1px solid var(--line);
+    box-shadow:0 24px 50px -34px rgba(0,0,0,.7);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s,background .5s}
+  .rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--za);
+    opacity:.5;transition:opacity .5s,box-shadow .5s}
+  .rule::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 42%)}
+  .rule:hover{transform:translateY(-7px);background:var(--glass-2);border-color:var(--za)}
+  .rule:hover::before{opacity:1;box-shadow:0 0 16px var(--zg)}
+  .r-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;position:relative;z-index:1}
+  .r-id{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .r-fine{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--za);
+    font-variant-numeric:tabular-nums;text-shadow:0 0 12px var(--zg)}
+  .r-title{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;
+    letter-spacing:-.015em;margin-bottom:12px;font-variation-settings:"opsz" 24;position:relative;z-index:1}
+  .r-desc{font-size:14px;line-height:1.65;color:var(--text-dim);position:relative;z-index:1}
+  .r-desc strong{color:var(--text);font-weight:500}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(138,243,230,.1);
+    padding:1px 6px;border-radius:4px;color:var(--c-aqua);border:1px solid rgba(138,243,230,.22)}
+  .badge-new{position:absolute;top:18px;right:30px;z-index:2;font-family:var(--mono);font-size:9px;
+    letter-spacing:.2em;font-weight:600;color:#062a40;padding:3px 9px;border-radius:20px;
+    background:linear-gradient(95deg,var(--c-aqua),var(--c-coral));box-shadow:0 0 16px rgba(138,243,230,.5)}
+  .zone-sec[data-tier="4"] .rule .crit{position:absolute;top:16px;right:30px;z-index:2;
+    font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--t4);opacity:.7}
 
-  .rule {
-    background: var(--paper);
-    padding: 28px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    position: relative;
-    transition: background 0.4s ease;
-    opacity: 0;
-    transform: translateY(14px);
-    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes reveal {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .rule:hover {
-    background: var(--paper-2);
-  }
-  .rule:hover .rule-id::before {
-    width: 32px;
-    background: var(--tier-accent);
-  }
+  /* ===== ENFORCE ===== */
+  .enforce{padding:120px 0 90px;border-top:1px solid var(--line)}
+  .enforce h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4vw,54px);
+    letter-spacing:-.025em;margin-bottom:52px;font-variation-settings:"opsz" 52}
+  .enforce h2 .it{font-style:italic;color:var(--c-aqua)}
+  .e-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:680px){.e-grid{grid-template-columns:1fr}}
+  .e-item{padding:32px;border-radius:6px;background:var(--glass);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+  .e-num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:50px;line-height:1;
+    color:var(--c-aqua);margin-bottom:22px;font-variation-settings:"opsz" 60,"SOFT" 100;
+    text-shadow:0 0 22px rgba(138,243,230,.4)}
+  .e-item h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:10px;
+    font-variation-settings:"opsz" 24}
+  .e-item p{font-size:14px;color:var(--text-dim);line-height:1.65}
 
-  .rule-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .rule-id {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .rule-id::before {
-    content: "";
-    width: 14px;
-    height: 1px;
-    background: var(--border-bright);
-    transition: all 0.3s ease;
-  }
-  .rule-penalty {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--tier-accent);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .rule-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--text);
-    font-variation-settings: "opsz" 24;
-  }
-  .rule-desc {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-dim);
-  }
-  .rule-desc code {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    background: var(--paper-2);
-    padding: 1px 6px;
-    border-radius: 3px;
-    color: var(--accent);
-    border: 1px solid var(--border);
-  }
+  /* ===== FOOTER ===== */
+  footer{padding:80px 0 60px;border-top:1px solid var(--line)}
+  .f-grid{display:grid;grid-template-columns:2fr 1fr;gap:60px;align-items:end}
+  @media(max-width:680px){.f-grid{grid-template-columns:1fr;gap:32px}}
+  .f-note{font-family:var(--serif);font-style:italic;font-weight:300;font-size:21px;line-height:1.45;
+    color:var(--text-dim);max-width:540px;font-variation-settings:"opsz" 24,"SOFT" 100}
+  .f-meta{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted);line-height:2;text-align:right}
+  .f-meta strong{color:var(--text);font-weight:500}
+  @media(max-width:680px){.f-meta{text-align:left}}
+  .f-bottom{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display:flex;
+    justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted)}
 
-  /* Special treatment for tier 4 - critical */
-  .tier[data-tier="4"] .rule {
-    background: linear-gradient(180deg, var(--paper) 0%, rgba(217, 72, 57, 0.04) 100%);
-  }
-  .tier[data-tier="4"] .rule::before {
-    content: "CRITICAL";
-    position: absolute;
-    top: 16px;
-    right: 28px;
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    color: var(--tier-4);
-    opacity: 0.5;
-  }
-  .tier[data-tier="4"] .rule-head { padding-right: 72px; }
+  ::selection{background:var(--c-aqua);color:#062a40}
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:#03101f}
+  ::-webkit-scrollbar-thumb{background:#13506a;border-radius:9px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--c-cyan)}
 
-  /* ===== ENFORCEMENT SECTION ===== */
-  .enforce {
-    padding: 90px 0;
-    border-bottom: 1px solid var(--border);
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    [data-reveal]{opacity:1;transform:none;filter:none}
   }
-  .enforce h2 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(32px, 4vw, 52px);
-    letter-spacing: -0.025em;
-    margin-bottom: 48px;
-    font-variation-settings: "opsz" 48;
-  }
-  .enforce h2 .ital { font-style: italic; color: var(--accent); }
-
-  .enforce-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  @media (max-width: 720px) {
-    .enforce-grid { grid-template-columns: 1fr; gap: 24px; }
-  }
-  .enforce-item {
-    padding: 28px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-  }
-  .enforce-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 48px;
-    line-height: 1;
-    color: var(--accent);
-    margin-bottom: 20px;
-    font-variation-settings: "opsz" 60, "SOFT" 100;
-  }
-  .enforce-item h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 20px;
-    margin-bottom: 10px;
-    color: var(--text);
-    font-variation-settings: "opsz" 24;
-  }
-  .enforce-item p {
-    font-size: 14px;
-    color: var(--text-dim);
-    line-height: 1.6;
-  }
-
-  /* ===== FOOTER SIGNATURE ===== */
-  footer {
-    padding: 80px 0 60px;
-  }
-  .sig-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 60px;
-    align-items: end;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  @media (max-width: 720px) {
-    .sig-grid { grid-template-columns: 1fr; gap: 32px; }
-  }
-  .sig-note {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 20px;
-    line-height: 1.4;
-    color: var(--text-dim);
-    max-width: 520px;
-    font-variation-settings: "opsz" 24, "SOFT" 100;
-  }
-  .sig-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    line-height: 2;
-    text-align: right;
-  }
-  .sig-meta strong { color: var(--text); font-weight: 500; }
-  @media (max-width: 720px) {
-    .sig-meta { text-align: left; }
-  }
-
-  .bottom-mark {
-    margin-top: 80px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* Stagger animations */
-  .rule:nth-child(1) { animation-delay: 0.05s; }
-  .rule:nth-child(2) { animation-delay: 0.10s; }
-  .rule:nth-child(3) { animation-delay: 0.15s; }
-  .rule:nth-child(4) { animation-delay: 0.20s; }
-  .rule:nth-child(5) { animation-delay: 0.25s; }
-  .rule:nth-child(6) { animation-delay: 0.30s; }
-
-  /* Hero initial reveal */
-  .hero > * {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .hero .eyebrow { animation-delay: 0.1s; }
-  .hero h1       { animation-delay: 0.2s; }
-  .hero .lede    { animation-delay: 0.35s; }
-  .hero .stats   { animation-delay: 0.5s; }
-
-  /* Selection */
-  ::selection { background: var(--accent); color: var(--bg); }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 </style>
 </head>
 <body>
 
+<div id="bg"></div>
+<div id="rays"></div>
+<canvas id="snow"></canvas>
+<div id="bubbles"></div>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<!-- creatures -->
+<div class="creature" style="top:24vh;animation:swim 40s linear infinite">
+  <svg width="120" height="50" viewBox="0 0 120 50"><path d="M4 28 C30 6 60 4 80 14 C96 22 110 24 116 26 C110 30 96 34 80 38 C60 46 30 44 4 28 Z" fill="#0a3247" opacity=".85"/><path d="M4 28 C20 22 26 20 30 24 C26 30 20 32 4 28Z" fill="#0a3247" opacity=".85"/></svg>
+</div>
+<div class="creature" style="top:70vh;animation:swimR 58s linear infinite;animation-delay:-20s">
+  <svg width="70" height="30" viewBox="0 0 120 50"><path d="M4 28 C30 6 60 4 80 14 C96 22 110 24 116 26 C110 30 96 34 80 38 C60 46 30 44 4 28 Z" fill="#082c40" opacity=".7"/></svg>
+</div>
+
+<!-- HUD -->
+<div class="progress" id="progress"></div>
+<div class="hud-top">
+  <div class="l"><span class="ping"></span><span>Quy Ước Làm Việc · <strong>MMXXVI</strong></span></div>
+  <div class="r" style="display:flex;gap:26px">
+    <span>Hiệu lực <strong>01.05.2026</strong></span>
+    <span>Ver <strong>2026.03</strong></span>
+  </div>
+</div>
+
+<div class="gauge">
+  <div class="read"><span id="depthNum">0</span><span class="u">m</span></div>
+  <div class="track" id="track">
+    <span class="tick" style="top:0"></span>
+    <span class="tick" style="top:25%"></span>
+    <span class="tick" style="top:50%"></span>
+    <span class="tick" style="top:75%"></span>
+    <span class="tick" style="top:100%"></span>
+    <span class="marker" id="marker" style="top:0"></span>
+  </div>
+  <div class="zone" id="zoneLabel">Mặt nước</div>
+</div>
+
 <div class="wrap">
 
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="topbar-left">
-      <span class="dot"></span>
-      <span>Team Handbook · v.2026.01</span>
-    </div>
-    <div class="topbar-right">
-      <span>Hiệu lực <strong>01.05.2026</strong></span>
-      <span>Status <strong style="color: var(--tier-1)">ACTIVE</strong></span>
-    </div>
-  </div>
-
   <!-- HERO -->
-  <section class="hero">
-    <div class="eyebrow">Nội Quy Đội Nhóm — Chương 01</div>
-    <h1>
-      Quy Ước<br>
-      <span class="ital">làm việc.</span>
-    </h1>
-    <p class="lede">
-      Bộ quy tắc chung cho đội nhóm phát triển phần mềm — dựng trên nguyên tắc
-      <em>tôn trọng thời gian</em>, <em>giữ chất lượng code</em>, và <em>trách nhiệm cá nhân</em>.
-      Không phải để phạt, mà để cùng nhau chuyên nghiệp hơn mỗi ngày.
-    </p>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">19</div>
-        <div class="stat-label">Quy định</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">04</div>
-        <div class="stat-label">Cấp độ</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value mono">10K</div>
-        <div class="stat-label">Mức phạt tối thiểu</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value mono">100K</div>
-        <div class="stat-label">Mức phạt tối đa</div>
-      </div>
-    </div>
-  </section>
+  <header class="hero">
+    <span class="bracket tl"></span><span class="bracket tr"></span>
+    <span class="bracket bl"></span><span class="bracket br"></span>
+    <div class="over">Nội Quy Đội Nhóm — Chương 01</div>
+    <h1>Quy Ước<span class="it">làm việc.</span></h1>
+    <p class="lede">Một cuộc lặn xuống bộ quy tắc chung của team — dựng trên
+      <em>tôn trọng thời gian</em>, <em>giữ chất lượng code</em> và <em>trách nhiệm cá nhân</em>.
+      Càng xuống sâu, vi phạm càng nghiêm trọng.</p>
+    <div class="cue"><span class="arrow"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span> Cuộn xuống để lặn sâu hơn</div>
+  </header>
 
   <!-- PHILOSOPHY -->
-  <section class="philosophy">
-    <blockquote>
-      “Chúng ta viết luật không phải để <span class="ital">phạt nhau</span> —
-      mà để ai cũng <span class="ital">an tâm</span> rằng mọi người đều đang
-      nghiêm túc với công việc của mình.”
-    </blockquote>
-    <cite>— Team Agreement</cite>
+  <section class="philo">
+    <blockquote data-reveal>“Chúng ta viết luật không phải để <span class="it">phạt nhau</span> —
+      mà để ai cũng <span class="it">an tâm</span> rằng mọi người đều đang nghiêm túc với công việc của mình.”</blockquote>
+    <cite data-reveal>— Team Agreement</cite>
   </section>
 
-  <!-- ================= TIER I ================= -->
-  <section class="tier" data-tier="1">
-    <div class="tier-header">
-      <div class="tier-id">I</div>
-      <div class="tier-meta">
+  <!-- STATS -->
+  <section class="stats" data-reveal>
+    <div class="stat"><div class="v">20</div><div class="lbl">Quy định</div></div>
+    <div class="stat"><div class="v">04</div><div class="lbl">Vùng độ sâu</div></div>
+    <div class="stat"><div class="v m">10K</div><div class="lbl">Phạt tối thiểu</div></div>
+    <div class="stat"><div class="v m">100K</div><div class="lbl">Phạt tối đa</div></div>
+  </section>
+
+  <!-- ZONE I -->
+  <section class="zone-sec" data-tier="1">
+    <div class="zone-head" data-reveal>
+      <div class="rn">I</div>
+      <div class="zh-meta">
+        <div class="depth">Vùng nước nông · 0–20m</div>
         <h2>Quy trình &amp; Kỷ luật nhẹ</h2>
-        <p>Những lỗi nhỏ về process và tool usage. Dễ sửa, không ảnh hưởng lớn — nhưng lặp lại thì làm nản đồng đội.</p>
+        <p>Lỗi nhỏ về process và tool usage. Dễ sửa, không ảnh hưởng lớn — nhưng lặp lại thì làm nản đồng đội.</p>
       </div>
-      <div class="tier-penalty">
-        Mức phạt
-        <span class="amt">10.000đ</span>
-      </div>
+      <div class="zh-fine">Mức phạt<span class="a">10.000đ</span></div>
     </div>
-
     <div class="rules">
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.01</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Sai tên branch hoặc review code khi chưa demo</div>
-        <div class="rule-desc">Branch phải theo convention <code>feature/&lt;ticket&gt;-&lt;slug&gt;</code>. Không review PR khi người tạo chưa demo functional.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.02</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Không tuân thủ quy trình làm việc</div>
-        <div class="rule-desc">Không tag thread task, không kéo task qua các cột trạng thái, không link PR với ticket tương ứng.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.03</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Commit code không pass lint / test</div>
-        <div class="rule-desc">Bắt buộc chạy <code>lint</code> và <code>unit test</code> thành công trước khi push. CI đỏ là trách nhiệm của người push.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.04</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Không update status task trong ngày</div>
-        <div class="rule-desc">Trước 18:00 mỗi ngày làm việc, task phải phản ánh đúng trạng thái thực tế. PM không cần phải đi hỏi từng người.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.05</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Không review PR trong 24h khi được assign</div>
-        <div class="rule-desc">PR assign vào bạn = deadline 24h (trừ cuối tuần / nghỉ lễ). Nếu bận, comment lại thời gian có thể review.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.06</span>
-          <span class="rule-penalty">+10.000đ</span>
-        </div>
-        <div class="rule-title">Commit message không theo convention</div>
-        <div class="rule-desc">Dùng <code>conventional commits</code>: <code>feat:</code>, <code>fix:</code>, <code>refactor:</code>, <code>chore:</code>. Không chấp nhận <code>update</code>, <code>fix bug</code>, <code>a</code>.</div>
-      </div>
-
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.01</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Sai tên branch hoặc review khi chưa demo</h3><p class="r-desc">Branch theo convention <code>feat/&lt;ticket&gt;-&lt;slug&gt;</code>. Không review PR khi người tạo chưa demo functional.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.02</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Không tuân thủ quy trình làm việc</h3><p class="r-desc">Không tag thread task, không kéo task qua các cột trạng thái, không link PR với ticket tương ứng.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.03</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Commit code không pass lint / test</h3><p class="r-desc">Bắt buộc chạy <code>lint</code> và <code>unit test</code> thành công trước khi push. CI đỏ là trách nhiệm người push.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.04</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Không update status task trong ngày</h3><p class="r-desc">Trước 18:00 mỗi ngày, task phải phản ánh đúng trạng thái thực tế. PM không phải đi hỏi từng người.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.05</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Không review PR trong 24h khi được assign</h3><p class="r-desc">PR assign vào bạn = deadline 24h (trừ cuối tuần / nghỉ lễ). Bận thì comment lại thời gian review được.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.06</span><span class="r-fine">+10.000đ</span></div><h3 class="r-title">Commit message &amp; tên nhánh sai convention</h3><p class="r-desc">Dùng <code>conventional commits</code>: <code>feat:</code>, <code>fix:</code>, <code>refactor:</code>, <code>chore:</code>. Tên nhánh dùng cùng prefix: <code>feat/…</code>, <code>fix/…</code>. Không chấp nhận <code>update</code>, <code>fix bug</code>, <code>a</code>.</p></article>
     </div>
   </section>
 
-  <!-- ================= TIER II ================= -->
-  <section class="tier" data-tier="2">
-    <div class="tier-header">
-      <div class="tier-id">II</div>
-      <div class="tier-meta">
+  <!-- ZONE II -->
+  <section class="zone-sec" data-tier="2">
+    <div class="zone-head" data-reveal>
+      <div class="rn">II</div>
+      <div class="zh-meta">
+        <div class="depth">Vùng trung · 20–60m</div>
         <h2>Hợp tác &amp; Giao tiếp</h2>
-        <p>Những vi phạm ảnh hưởng trực tiếp đến đồng đội — làm chậm pipeline chung, làm loãng thông tin, làm mất thời gian người khác.</p>
+        <p>Vi phạm ảnh hưởng trực tiếp đến đồng đội — làm chậm pipeline chung, làm loãng thông tin, làm mất thời gian người khác.</p>
       </div>
-      <div class="tier-penalty">
-        Mức phạt
-        <span class="amt">20.000đ</span>
-      </div>
+      <div class="zh-fine">Mức phạt<span class="a">20.000đ</span></div>
     </div>
-
     <div class="rules">
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.07</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Đi muộn hoặc về sớm trên 15 phút</div>
-        <div class="rule-desc">Không báo trước thì tính là vi phạm. Báo trước trên 1h thì không tính — ưu tiên linh hoạt, không ưu tiên im lặng.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.08</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Không làm vệ sinh khi tới lượt</div>
-        <div class="rule-desc">Không gian làm việc chung là trách nhiệm chung. Bỏ lượt = phạt, không ai đi làm hộ.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.09</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Không trả lời khi được tag trong nhóm</div>
-        <div class="rule-desc">Trong giờ làm việc, phản hồi trong 2h. Bận thì react <code>👀</code>/<code>⏰</code>, không được im lặng &gt; 2h mà không lý do.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.10</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Không Daily hoặc Daily sơ sài (Member)</div>
-        <div class="rule-desc">Daily phải nêu rõ: <em>hôm qua làm gì</em> · <em>hôm nay làm gì</em> · <em>blocker gì</em>. Không chấp nhận “hôm qua code, hôm nay code tiếp”.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.11</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Đi họp muộn không báo trước</div>
-        <div class="rule-desc">Meeting bắt đầu đúng giờ. Tới muộn mà không nhắn trước ít nhất 5 phút = phạt. Không có chuyện “tôi đang code dở”.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.12</span>
-          <span class="rule-penalty">+20.000đ</span>
-        </div>
-        <div class="rule-title">Không Open Talk khi tới lượt (2 lần liên tiếp)</div>
-        <div class="rule-desc">Ghi chú: lần 2 liên tiếp mới tính vi phạm — lỡ 1 lần do lý do chính đáng thì không sao. Phạt cho tier này: <strong style="color: var(--text)">+50.000đ</strong>.</div>
-      </div>
-
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.07</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Đi muộn hoặc về sớm trên 15 phút</h3><p class="r-desc">Không báo trước = vi phạm. Báo trước trên 1h thì không tính — ưu tiên linh hoạt, không ưu tiên im lặng.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.08</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Không làm vệ sinh khi tới lượt</h3><p class="r-desc">Không gian làm việc chung là trách nhiệm chung. Bỏ lượt = phạt, không ai đi làm hộ.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.09</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Không trả lời khi được tag trong nhóm</h3><p class="r-desc">Trong giờ làm, phản hồi trong 2h. Bận thì react <code>👀</code>/<code>⏰</code>, không im lặng &gt; 2h mà không lý do.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.10</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Không Daily hoặc Daily sơ sài (Member)</h3><p class="r-desc">Daily phải rõ: <strong>hôm qua làm gì · hôm nay làm gì · blocker gì</strong>. Không chấp nhận “hôm qua code, hôm nay code tiếp”.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.11</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Đi họp muộn không báo trước</h3><p class="r-desc">Meeting bắt đầu đúng giờ. Tới muộn mà không nhắn trước ít nhất 5 phút = phạt. Không có “tôi đang code dở”.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.12</span><span class="r-fine">+50.000đ</span></div><h3 class="r-title">Không Open Talk khi tới lượt (2 lần liên tiếp)</h3><p class="r-desc">Lần 2 liên tiếp mới tính — lỡ 1 lần do lý do chính đáng thì không sao. Mức phạt riêng: <strong>+50.000đ</strong>.</p></article>
+      <article class="rule" data-reveal><span class="badge-new">MỚI</span><div class="r-top"><span class="r-id">R.20</span><span class="r-fine">+20.000đ</span></div><h3 class="r-title">Update <code>common</code> / <code>core</code> không qua quy trình</h3><p class="r-desc">Thay đổi ở <code>common</code> / <code>core</code> ảnh hưởng cả team. Bắt buộc đủ <strong>3 bước</strong> mới merge: <strong>(1)</strong> báo lên nhóm trước khi sửa · <strong>(2)</strong> tách <strong>PR riêng</strong>, không trộn feature khác · <strong>(3)</strong> liệt kê toàn bộ nơi đang dùng (impact list) trong mô tả PR.</p></article>
     </div>
   </section>
 
-  <!-- ================= TIER III ================= -->
-  <section class="tier" data-tier="3">
-    <div class="tier-header">
-      <div class="tier-id">III</div>
-      <div class="tier-meta">
+  <!-- ZONE III -->
+  <section class="zone-sec" data-tier="3">
+    <div class="zone-head" data-reveal>
+      <div class="rn">III</div>
+      <div class="zh-meta">
+        <div class="depth">Vùng sâu · 60–150m</div>
         <h2>Trách nhiệm &amp; Cam kết</h2>
-        <p>Những vi phạm thể hiện sự thiếu trách nhiệm với team, với sản phẩm, với deadline đã cam kết. Làm mất niềm tin chung.</p>
+        <p>Vi phạm thể hiện thiếu trách nhiệm với team, với sản phẩm, với deadline đã cam kết. Làm mất niềm tin chung.</p>
       </div>
-      <div class="tier-penalty">
-        Mức phạt
-        <span class="amt">30–50.000đ</span>
-      </div>
+      <div class="zh-fine">Mức phạt<span class="a">30–50.000đ</span></div>
     </div>
-
     <div class="rules">
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.13</span>
-          <span class="rule-penalty">+50.000đ</span>
-        </div>
-        <div class="rule-title">Tự ý nghỉ làm không xin phép</div>
-        <div class="rule-desc">Nghỉ đột xuất vẫn phải báo trước khi ngày làm việc bắt đầu. Báo sau 10:00 AM tính là tự ý nghỉ.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.14</span>
-          <span class="rule-penalty">+50.000đ</span>
-        </div>
-        <div class="rule-title">Daily sơ sài (với vị trí PM / Tech Lead)</div>
-        <div class="rule-desc">Vai trò điều phối thì phải dẫn dắt chất lượng. Nội dung daily của PM phải rõ priority, blocker, và next step của team.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.15</span>
-          <span class="rule-penalty">+30.000đ</span>
-        </div>
-        <div class="rule-title">Miss deadline không báo trước tối thiểu 1 ngày</div>
-        <div class="rule-desc">Miss deadline không phải là tội — im lặng và miss deadline mới là tội. Báo sớm &gt; 24h thì điều chỉnh được, báo sau = phạt.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.16</span>
-          <span class="rule-penalty">+50.000đ</span>
-        </div>
-        <div class="rule-title">Push code thẳng vào <code>main</code> / <code>develop</code></div>
-        <div class="rule-desc">Mọi thay đổi phải qua Pull Request và có ít nhất 1 approval. Branch protection bật mặc định — cố tình lách là vi phạm.</div>
-      </div>
-
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.13</span><span class="r-fine">+50.000đ</span></div><h3 class="r-title">Tự ý nghỉ làm không xin phép</h3><p class="r-desc">Nghỉ đột xuất vẫn phải báo trước khi ngày làm việc bắt đầu. Báo sau 10:00 AM tính là tự ý nghỉ.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.14</span><span class="r-fine">+50.000đ</span></div><h3 class="r-title">Daily sơ sài (PM / Tech Lead)</h3><p class="r-desc">Vai trò điều phối phải dẫn dắt chất lượng. Daily của PM phải rõ priority, blocker và next step của team.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.15</span><span class="r-fine">+30.000đ</span></div><h3 class="r-title">Miss deadline không báo trước tối thiểu 1 ngày</h3><p class="r-desc">Miss deadline không phải tội — im lặng rồi miss mới là tội. Báo sớm &gt; 24h thì điều chỉnh được, báo sau = phạt.</p></article>
+      <article class="rule" data-reveal><div class="r-top"><span class="r-id">R.16</span><span class="r-fine">+50.000đ</span></div><h3 class="r-title">Push code thẳng vào <code>main</code> / <code>develop</code></h3><p class="r-desc">Mọi thay đổi phải qua PR và có ít nhất 1 approval. Branch protection bật mặc định — cố tình lách là vi phạm.</p></article>
     </div>
   </section>
 
-  <!-- ================= TIER IV ================= -->
-  <section class="tier" data-tier="4">
-    <div class="tier-header">
-      <div class="tier-id">IV</div>
-      <div class="tier-meta">
+  <!-- ZONE IV -->
+  <section class="zone-sec" data-tier="4">
+    <div class="zone-head" data-reveal>
+      <div class="rn">IV</div>
+      <div class="zh-meta">
+        <div class="depth">Vực thẳm · 150m+</div>
         <h2>Rủi ro hệ thống &amp; Bảo mật</h2>
-        <p>Những vi phạm có thể gây ra thiệt hại nghiêm trọng về dữ liệu, uy tín, hoặc chi phí. Không tha thứ, không warning — phạt ngay lập tức.</p>
+        <p>Vi phạm có thể gây thiệt hại nghiêm trọng về dữ liệu, uy tín, chi phí. Không tha thứ, không warning — phạt ngay.</p>
       </div>
-      <div class="tier-penalty">
-        Mức phạt
-        <span class="amt">100.000đ</span>
-      </div>
+      <div class="zh-fine">Mức phạt<span class="a">100.000đ</span></div>
     </div>
-
     <div class="rules">
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.17</span>
-          <span class="rule-penalty">+100.000đ</span>
-        </div>
-        <div class="rule-title">Deploy production không qua review / approval</div>
-        <div class="rule-desc">Production deploy phải có <code>release checklist</code>, approval từ Tech Lead hoặc PM. “Deploy hotfix nhanh thôi” không phải là lý do.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.18</span>
-          <span class="rule-penalty">+100.000đ</span>
-        </div>
-        <div class="rule-title">Commit secrets / API keys / <code>.env</code> vào repository</div>
-        <div class="rule-desc">Bao gồm cả private repo. Vi phạm = rotate key ngay + phạt + post-mortem. Dùng <code>.gitignore</code>, <code>git-secrets</code>, và <code>pre-commit hook</code>.</div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-head">
-          <span class="rule-id">R.19</span>
-          <span class="rule-penalty">+100.000đ</span>
-        </div>
-        <div class="rule-title">Thay đổi / xóa dữ liệu production không qua quy trình</div>
-        <div class="rule-desc">Mọi query <code>UPDATE</code>/<code>DELETE</code> trên production phải có: ticket, approval, backup, và rollback plan. Không có ngoại lệ.</div>
-      </div>
-
+      <article class="rule" data-reveal><span class="crit">CRITICAL</span><div class="r-top"><span class="r-id">R.17</span><span class="r-fine">+100.000đ</span></div><h3 class="r-title">Deploy production không qua review / approval</h3><p class="r-desc">Production deploy phải có <code>release checklist</code>, approval từ Tech Lead hoặc PM. “Deploy hotfix nhanh thôi” không phải lý do.</p></article>
+      <article class="rule" data-reveal><span class="crit">CRITICAL</span><div class="r-top"><span class="r-id">R.18</span><span class="r-fine">+100.000đ</span></div><h3 class="r-title">Commit secrets / API keys / <code>.env</code></h3><p class="r-desc">Gồm cả private repo. Vi phạm = rotate key ngay + phạt + post-mortem. Dùng <code>.gitignore</code>, <code>git-secrets</code>, <code>pre-commit hook</code>.</p></article>
+      <article class="rule" data-reveal><span class="crit">CRITICAL</span><div class="r-top"><span class="r-id">R.19</span><span class="r-fine">+100.000đ</span></div><h3 class="r-title">Sửa / xóa dữ liệu production không qua quy trình</h3><p class="r-desc">Mọi <code>UPDATE</code>/<code>DELETE</code> trên production phải có: ticket, approval, backup và rollback plan. Không ngoại lệ.</p></article>
     </div>
   </section>
 
-  <!-- ENFORCEMENT -->
+  <!-- ENFORCE -->
   <section class="enforce">
-    <h2>Cách <span class="ital">thi hành.</span></h2>
-    <div class="enforce-grid">
-
-      <div class="enforce-item">
-        <div class="enforce-num">01</div>
-        <h3>Minh bạch</h3>
-        <p>Mọi vi phạm được ghi lại công khai trong kênh <code>#team-fines</code>. Không có chuyện phạt sau lưng, không có chuyện phạt thiên vị.</p>
-      </div>
-
-      <div class="enforce-item">
-        <div class="enforce-num">02</div>
-        <h3>Quỹ chung</h3>
-        <p>Toàn bộ tiền phạt vào quỹ team. Cuối tháng dùng cho teambuilding, ăn uống, mua đồ chung — tiền này quay lại với chính team.</p>
-      </div>
-
-      <div class="enforce-item">
-        <div class="enforce-num">03</div>
-        <h3>Phản biện</h3>
-        <p>Không đồng ý? Raise trong retro hoặc meeting 1:1 với PM trong 48h. Nội quy có thể thay đổi — nhưng phải qua thảo luận chung.</p>
-      </div>
-
+    <h2 data-reveal>Cách <span class="it">thi hành.</span></h2>
+    <div class="e-grid">
+      <div class="e-item" data-reveal><div class="e-num">01</div><h3>Minh bạch</h3><p>Mọi vi phạm ghi công khai trong <code>#team-fines</code>. Không phạt sau lưng, không phạt thiên vị.</p></div>
+      <div class="e-item" data-reveal><div class="e-num">02</div><h3>Quỹ chung</h3><p>Toàn bộ tiền phạt vào quỹ team. Cuối tháng dùng cho teambuilding, ăn uống, đồ chung — tiền quay lại với team.</p></div>
+      <div class="e-item" data-reveal><div class="e-num">03</div><h3>Phản biện</h3><p>Không đồng ý? Raise trong retro hoặc 1:1 với PM trong 48h. Nội quy thay đổi được — nhưng phải qua thảo luận chung.</p></div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <div class="sig-grid">
-      <div class="sig-note">
-        “Kỷ luật là cách chúng ta tôn trọng công sức của nhau. Team chuyên nghiệp không phải vì ai cũng giỏi — mà vì ai cũng giữ lời.”
-      </div>
-      <div class="sig-meta">
+    <div class="f-grid">
+      <div class="f-note" data-reveal>“Kỷ luật là cách chúng ta tôn trọng công sức của nhau. Team chuyên nghiệp không phải vì ai cũng giỏi — mà vì ai cũng giữ lời.”</div>
+      <div class="f-meta" data-reveal>
         <div><strong>IT Team</strong></div>
         <div>Biên soạn · 04 / 2026</div>
-        <div>Hiệu lực · 01 / 05 / 2026</div>
-        <div>Version · <strong>2026.01</strong></div>
+        <div>Cập nhật · 06 / 2026</div>
+        <div>Version · <strong>2026.03</strong></div>
       </div>
     </div>
-
-    <div class="bottom-mark">
-      <span>— End of Handbook —</span>
-      <span>Made with discipline · MMXXVI</span>
-    </div>
+    <div class="f-bottom"><span>— Trở lại mặt nước —</span><span>Dive log · MMXXVI 🌊</span></div>
   </footer>
 
 </div>
 
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- depth-driven background ---------- */
+  const bg = document.getElementById('bg');
+  const rays = document.getElementById('rays');
+  const stops = [
+    {p:0.00, t:'#2f8595', b:'#1c6173'},
+    {p:0.30, t:'#155567', b:'#0d3c54'},
+    {p:0.62, t:'#0c3a52', b:'#08263e'},
+    {p:1.00, t:'#06223a', b:'#020c18'}
+  ];
+  const hex = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const mix = (a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const rgb = a=>`rgb(${a[0]},${a[1]},${a[2]})`;
+  function grade(p){
+    let s=stops[0],e=stops[stops.length-1];
+    for(let i=0;i<stops.length-1;i++){if(p>=stops[i].p&&p<=stops[i+1].p){s=stops[i];e=stops[i+1];break;}}
+    const lt=(p-s.p)/(e.p-s.p||1);
+    return {top:rgb(mix(hex(s.t),hex(e.t),lt)), bot:rgb(mix(hex(s.b),hex(e.b),lt))};
+  }
+
+  const zones=[[0,'Mặt nước'],[.18,'Vùng nước nông'],[.42,'Vùng trung'],[.66,'Vùng sâu'],[.86,'Vực thẳm']];
+  const zoneColors=['#5fe3bf','#5fe3bf','#54cbe6','#ffb35c','#ff6b6b'];
+  const depthNum=document.getElementById('depthNum');
+  const marker=document.getElementById('marker');
+  const zoneLabel=document.getElementById('zoneLabel');
+  const gauge=document.querySelector('.gauge');
+  const progress=document.getElementById('progress');
+
+  let ticking=false;
+  function onScroll(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,scrollY/(max||1)));
+    const g=grade(p);
+    bg.style.background=`linear-gradient(180deg,${g.top},${g.bot})`;
+    rays.style.opacity=Math.max(.06,1-p*1.5).toFixed(2);
+    progress.style.width=(p*100)+'%';
+    // gauge
+    depthNum.textContent=Math.round(p*200);
+    marker.style.top=(p*100)+'%';
+    let zi=0; for(let i=0;i<zones.length;i++){ if(p>=zones[i][0]) zi=i; }
+    zoneLabel.textContent=zones[zi][1];
+    gauge.style.setProperty('--zone',zoneColors[zi]);
+    // parallax creatures handled by CSS; nothing else
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+  addEventListener('resize',onScroll); onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  /* ---------- bubbles ---------- */
+  (function(){
+    const f=document.getElementById('bubbles');
+    const n=reduce?0:30;
+    for(let i=0;i<n;i++){
+      const b=document.createElement('span');b.className='bub';
+      const s=4+Math.random()*16;
+      b.style.width=s+'px';b.style.height=s+'px';
+      b.style.left=Math.random()*100+'vw';
+      const d=8+Math.random()*12;
+      b.style.animationDuration=d+'s';b.style.animationDelay=-(Math.random()*d)+'s';
+      f.appendChild(b);
+    }
+  })();
+
+  /* ---------- marine snow (canvas) ---------- */
+  (function(){
+    if(reduce) return;
+    const c=document.getElementById('snow'), x=c.getContext('2d');
+    let W,H,dpr,parts=[];
+    function size(){
+      dpr=Math.min(2,devicePixelRatio||1);
+      W=c.width=innerWidth*dpr; H=c.height=innerHeight*dpr;
+      c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+      const count=Math.round(innerWidth*innerHeight/14000);
+      parts=[];
+      for(let i=0;i<count;i++){
+        parts.push({
+          x:Math.random()*W, y:Math.random()*H,
+          r:(Math.random()*1.8+.4)*dpr,
+          vy:(Math.random()*.25+.06)*dpr,
+          vx:(Math.random()*.3-.15)*dpr,
+          a:Math.random()*.5+.12,
+          ph:Math.random()*Math.PI*2
+        });
+      }
+    }
+    function draw(){
+      x.clearRect(0,0,W,H);
+      for(const p of parts){
+        p.ph+=0.01; p.y+=p.vy; p.x+=p.vx+Math.sin(p.ph)*.2*dpr;
+        if(p.y>H+4){p.y=-4;p.x=Math.random()*W;}
+        if(p.x<-4)p.x=W; if(p.x>W+4)p.x=0;
+        x.beginPath();
+        x.fillStyle=`rgba(200,240,250,${p.a})`;
+        x.shadowBlur=6*dpr; x.shadowColor='rgba(170,235,255,.6)';
+        x.arc(p.x,p.y,p.r,0,6.283); x.fill();
+      }
+      x.shadowBlur=0;
+      requestAnimationFrame(draw);
+    }
+    addEventListener('resize',size); size(); draw();
+  })();
+
+  /* ---------- click = bubble burst ---------- */
+  addEventListener('click',e=>{
+    if(reduce||e.target.closest('a,button')) return;
+    const f=document.getElementById('bubbles');
+    for(let i=0;i<7;i++){
+      const b=document.createElement('span');b.className='bub';
+      const s=4+Math.random()*9;
+      b.style.width=s+'px';b.style.height=s+'px';
+      b.style.left=(e.clientX+(Math.random()*36-18))+'px';
+      b.style.bottom=(innerHeight-e.clientY)+'px';
+      b.style.animationDuration=(2+Math.random()*1.8)+'s';
+      f.appendChild(b); setTimeout(()=>b.remove(),4000);
+    }
+  });
+})();
+</script>
 </body>
 </html>
